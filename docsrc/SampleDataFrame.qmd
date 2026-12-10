@@ -30,17 +30,11 @@ See the module `pyLikeSAS.sas_sample_datasets.py` if you need to download it.
 
 After downloading, the CSV file can be read into a `pd.DataFrame` using the following code:
 
-```python
-# import core of pyLikeSAS 
+```{python}
+#| echo: true
+#| eval: true
 import pandas as pd
-from pyLikeSAS.PdDataSet import PdDataSet
-from pyLikeSAS.lookup_format import lookup_format
-from pyLikeSAS.proc_print import import proc_print
-from pyLikeSAS.data_step import data_step
-
 # read class.csv into pandas DataFrame
-df = pd.read_csv(
-    "./data/class.csv",
-    dtype={'Weight':  float, 'Height':  float, }
-)
+df = pd.read_csv("./data/class.csv")
+df.head(3)
 ```

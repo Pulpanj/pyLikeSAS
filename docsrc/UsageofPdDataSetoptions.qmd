@@ -136,7 +136,7 @@ PdDataSet(df).ds_options(
 | 17   | Thomas  | M    |   11 |   57.5 |     85 |
 | 18   | William | M    |   15 |   66.5 |    112 |
 
-- **obs** copuld be also list of from-to tuples, for example:
+- **obs** could be also list of from-to tuples, for example:
 
 ```python
 PdDataSet(df).ds_options(

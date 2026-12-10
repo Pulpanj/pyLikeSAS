@@ -62,12 +62,15 @@ website:
       #   - href: Examples.qmd
       #     text: Examples
       # - href: reference/index.qmd
-      #   text: Api Reference
-      #   contents:
-      #   - href: reference/PyODS.qmd
-      #     text: PyODS
-      #   - href: reference/PdDataSet.qmd
-      #     text: PdDataSet
+      - section: "Reference"
+        contents:
+        - href: api.qmd
+          text: Api Reference
+        # contents:
+        #   - href: reference/PyODS.qmd
+        #     text: PyODS
+        - href: reference/PdDataSet.qmd
+          text: PdDataSet
       #   - href: reference/data_step.qmd
       #     text: data_step
       #   - href: reference/proc_print.qmd
@@ -134,11 +137,13 @@ quartodoc:
   parser: google   #google, numpy, or docstring_parser
   sections:
     - title: API Reference
+      desc: Classes and functions for SAS-like data processing.
       contents:
         # - name: PyODS
         #   children: flat
         - name: PdDataSet
           children: flat
+          # desc: Pandas variant of SAS Dataset
         # - name: data_step
         #   children: flat
         # - name: proc_print

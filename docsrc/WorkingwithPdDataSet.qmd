@@ -6,8 +6,11 @@ PdDataSet (pandas dataset) object is small extension of pandas DataFrame, it app
 - **format** - descriptor that defines how the value in column will be presented (when printed)
 - PdDataSet also support **desc** attribute which represents description of dataset (could be set e.g as title when printed).
 
-As child object of pandas DataFrame PdDataSet support all methods  known to pandas DataFrame.
-Above attributes of PdDataSet are kept inside object, they are surfaced only when PdDataSet is printed (or used in the graph). When processing PdDataSet (by SQL or data step or using data set options) its attributes are inherited by the output PdDataSet.
+As child object of pandas DataFrame PdDataSet supports all methods known to
+pandas DataFrame. Above attributes of PdDataSet are kept inside object, they
+are surfaced only when PdDataSet is printed (or used in the graph). When
+processing PdDataSet (by SQL or data step or using data set options) its
+attributes are inherited by the output PdDataSet.
 
 ### How to initialize PdDataSet
 

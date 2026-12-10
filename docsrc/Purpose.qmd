@@ -55,7 +55,7 @@ today’s AI‑driven world).
 Over time, pyLikeSAS has evolved into a learning resource aimed at two distinct
 groups. pyLikeSAS can help to:
 
-- improve the Python skills of hard‑core SAS users (after all, a real programmer can write [Fortran code in any language](https://www.astronom.cz/jch/realprg/RealProgramersDontUsePascal.html) in any language), and
+- improve the Python skills of hard‑core SAS users (after all, a real programmer can write [Fortran code in any language](https://www.astronom.cz/jch/realprg/RealProgramersDontUsePascal.html)), and
 
 - demonstrate the strengths of SAS to Pythonic [“cake‑eaters”](https://www.astronom.cz/jch/realprg/RealProgramersDontUsePascal.html) (For programmers born after 1990, a more readable version is  [here](https://pbm.com/~lindahl/real.programmers.html)).
 

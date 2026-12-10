@@ -1,0 +1,112 @@
+project:
+  type: book
+  output-dir: ../docs
+
+quarto-python: "d:/ajps/pyLikeSAS/venv_python3138_pyLikeSAS/"
+
+title: "My Book"
+author: "Jaroslav"
+
+# author: Jarda Půlpán"
+#   name: "Jarda Půlpán"
+#   email: "pulpanj@volny.cz"
+#   date: "02/04/2026"
+
+lang: en 
+date-format: iso 
+
+book:
+  title: "PyLikeSAS"
+  subtitle: "pyLikeSAS is pythonic version of SAS-like dataset, data step, ODS and a few simple procedures"
+
+  author: "Jaroslav Pulpan"
+  output-file: mybook.pdf
+  page-navigation: false
+  chapters:
+    - index.qmd
+    - reference/index.qmd
+    - pyLikeSAS.qmd
+
+
+book:
+  title: "My Book"
+  author: "Jaroslav"
+  chapters:
+    - index.qmd
+    - chapter1.qmd
+    # - chapter3.qmd
+    - ../reference/index.qmd
+    - ../reference/PdDataSet.qmd 
+    - ../reference/core.qmd 
+    - ../reference/PyODS.qmd 
+    - ../reference/data_step.qmd 
+    - ../pyLikeSAS.qmd
+    - chapter2.qmd
+  output-file: mybook.pdf   # ← THIS forces one combined PDF
+
+format:
+  typst:
+    pdf-engine: typst
+    toc: true
+    number-sections: true
+    lof: true
+    lot: true
+
+# toc: true
+# toc-location: right
+# toc-title: "On this page"
+# page-layout: article
+# toc-depth: 4
+
+# format: 
+#   orange-book-typst:
+#     author: "Jarda Půlpán"
+
+# format:
+#   typst:
+#       # output-file: "pyLikeSAS"
+#       # output-ext: "pdf"
+#       pdf-engine: typst
+
+#       keep-typ: true
+#       papersize: a4
+#       margin:
+#         x: 1.8cm
+#         y: 1.8cm
+#       toc: true
+#       lof: true
+#       lot: true
+#       number-sections: true
+#       toc-depth: 2       # Optional: controls heading levels shown
+#       number-depth: 2
+#       cap-location: top
+#       fig-cap-location: top
+      # include-in-header:
+      #     - text: |
+      #         #set table(stroke: 0.5pt + black) 
+      #         #set math.equation(numbering: "1")
+      #         /* Color links */
+      #         #show link: set text(fill: rgb(0, 0, 255))          
+      #         #show raw: set text(font: "Cascadia Code")
+      #         #show raw.where(block: true): set block(
+      #         fill: rgb("#f9f9f9ff"),
+      #         inset: 10pt,
+      #         radius: 4pt,
+      #         stroke: 0.3pt +  rgb("#c2c2c1ff"),
+      #         )
+      #         #set raw(theme: "../resources/jp.tmTheme")
+      #         #show raw.where(block: true): code => {
+      #         show raw.line: line => {
+      #             if line.number < 10 {
+      #             text(fill: olive,style:"italic",weight:"light")[~#line.number]
+      #             } else {
+      #             text(fill: olive,style:"italic",weight:"light")[#line.number]
+      #             }
+      #             h(1em)
+      #             line.body
+      #         }
+      #         code
+      #         }
+
+      code-annotations: below 
+
