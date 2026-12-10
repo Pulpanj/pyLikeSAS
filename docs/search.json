@@ -86,7 +86,6 @@
     "section": "",
     "text": "Classes and functions for SAS-like data processing.\n\n\n\nPdDataSet\nbla bla",
     "crumbs": [
-      "Reference",
       "Api Reference"
     ]
   },
@@ -97,7 +96,6 @@
     "section": "",
     "text": "Classes and functions for SAS-like data processing.\n\n\n\nPdDataSet\nbla bla",
     "crumbs": [
-      "Reference",
       "Api Reference"
     ]
   },
@@ -283,7 +281,7 @@
     "section": "",
     "text": "PdDataSet",
     "crumbs": [
-      "Reference",
+      "Api Reference",
       "PdDataSet"
     ]
   },
@@ -294,7 +292,7 @@
     "section": "Classes",
     "text": "Classes\n\n\n\nName\nDescription\n\n\n\n\nPdDataSet\nSAS-like dataset built on top of pandas DataFrame.",
     "crumbs": [
-      "Reference",
+      "Api Reference",
       "PdDataSet"
     ]
   },
@@ -305,7 +303,7 @@
     "section": "PdDataSet",
     "text": "PdDataSet\nPdDataSet.PdDataSet(data, *args, desc=None, label=None, format=None, **kwargs)\nSAS-like dataset built on top of pandas DataFrame.\nImplementation of SASlike data set including dataset options on top of pandas DataFrame, after initialization PdDataSet object provides labels, formats and dataset description metadata, similar to a SAS dataset. These are stored in _attrs attribute of the pandas DataFrame object. The ds_options() method allows to use SAS like dataset options on top of pandas DataFrame.\n\nAttributes\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\ndesc\nstr | None\nDataset description stored in _attrs['desc'].\n\n\nlabel\ndict[str, str]\nColumn labels stored in _attrs['label'].\n\n\nformat\ndict[str, str | Callable]\nColumn formatting specifications stored in _attrs['format'].\n\n\n\n\n\nParameters\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ndata\npd.DataFrame | dict | list\ndata for creation of pandas DataFrame\nrequired\n\n\nargs\nAny\npositional parameters to be passed to pd.DataFrame constructor\n()\n\n\ndesc\nstr | None\nsets description of dataset.\nNone\n\n\nlabel\ndict[str, str] | None\nDictionary that sets labels for columns to be used when printed.\nNone\n\n\nformat\ndict[str, str | Callable] | None\nDictionary that sets formats of columns to be used when printed.\nNone\n\n\nkwargs\nAny\nkeyword parameters to be passed to pd.DataFrame constructor\n{}\n\n\n\n\n\nExamples\nhow to initialize PdDataSet\n# initialize PdDataSet by passing pd.DataFrame\ndf = pd.read_csv(\"./data/class.csv\")\nds = PdDataSet(df)\n\nUsage of obs for selection of observations:\n\nPass tuple with from-to values for example:obs=(0,4)\nor list of from-to tuples, for example:obs=[(1,5),(12,-1),...]\nUse (n,None) for reading from n-th row to the last row.\n\n\n\nimport pandas as pd\nfrom pyLikeSAS.PdDataSet import PdDataSet\nds = PdDataSet(pd.read_csv(\"../data/class.csv\"))\nmyDset=ds.ds_options(\n    obs=(0,4),\n    )\nmyDset\n\n\n\n\n\n\n\n\nName\nSex\nAge\nHeight\nWeight\n\n\n\n\nobs\nNaN\nNaN\nNaN\nNaN\nNaN\n\n\n0\nAlfred\nM\n14\n69.000000\n112.500000\n\n\n1\nAlice\nF\n13\n56.500000\n84.000000\n\n\n2\nBarbara\nF\n13\n65.300000\n98.000000\n\n\n3\nCarol\nF\n14\n62.800000\n102.500000\n\n\n\n\n\n\n\n\n\nExamples\nhow to initialize PdDataSet::\n# initialize PdDataSet by passing pd.DataFrame\ndf = pd.read_csv(\"./data/class.csv\")\nds = PdDataSet(df)\n\n# initialize PdDataSet using pd.DataFrame constructor options\nnewcomers_tuples = [\n    ('Ferda', 'M', 14, 100.0, 45.00),\n    ('Manicka', 'F', 13, 91.0, 40.00)\n]\nnewcomers_ds = PdDataSet(\n    newcomers_tuples,\n    columns=[\n        'Name', 'Sex', 'Age', 'Weight', 'Height'\n    ],\n)\nExample how define labels and formats of PdDataSet columns:\ndf = pd.read_csv(\"./data/class.csv\")\nds = PdDataSet(\n    df,\n    label={ 'Name':'Name of student in uppercase' },\n            '   Height':'Height of student in inches'\n        },\n    format={\n            'Name':formatting_function,\n            'Age':'{:,.0f}'\n        }\n    )\n\n\nMethods\n\n\n\nName\nDescription\n\n\n\n\nds_options\nmethod that implements SAS like dataset options for PdDataSet object.\n\n\n\n\nds_options\nPdDataSet.PdDataSet.ds_options(\n    obs=None,\n    firstobs=None,\n    where=None,\n    sql=None,\n    keep=None,\n    drop=None,\n    rename=None,\n    label=None,\n    format=None,\n    desc=None,\n    sqlengine='duck',\n    ducktbls=None,\n    ducktbls_aliases=None,\n)\nmethod that implements SAS like dataset options for PdDataSet object.\n\nParameters\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nobs\nint | tuple | list[tuple] | None\nDefines selection of observations (rows).\nNone\n\n\nfirstobs\nint | None\nSets first observation to read, obs then should be int and represents last observation.\nNone\n\n\nwhere\nstr | None\nSQL where clause to be applied data set.\nNone\n\n\nsql\nstr | None\nSQL select statement be applied. Use self as table name for the parent DataFrame or use other DataFrames as names of the other tables.\nNone\n\n\nkeep\nstr | list[str] | None\nlist of columns to keep.\nNone\n\n\ndrop\nstr | list[str] | None\nlist of columns to drop.\nNone\n\n\nrename\ndict[str, str] | None\nDictionary that defines renaming of column names Example:: rename= { ‘oriname1’:‘newname1’, ‘oriname2’:‘newname2’,… ‘orinameN’:‘newnameN’ }\nNone\n\n\nlabel\ndict[str, str] | None\nDictionary that sets labelsof columns to be used when printed Example:: label= { ‘colname1’:‘long label for colname1’, ‘colname2’:‘longest label for colname2’,… }\nNone\n\n\nformat\ndict[str, str | Callable] | None\nDictionary that sets formats of columns to be used when printed Example:: format= { ‘colname1’:formatting_function, ‘colname2’:‘{:,.0f}’,… } formatting_function is a callable function that takes a value and returns a formatted string.\nNone\n\n\ndesc\nstr | None\nsets descriptive label of dataset.\nNone\n\n\nsqlengine\nstr\nname of SQL engine duckdb or pandasql (pandasql is used only if not set to default duckdb)\n'duck'\n\n\nducktbls\nlist[pd.DataFrame] | None\nList of DataFrames to be passed to duckdb\nNone\n\n\nducktbls_aliases\nlist[str] | None\nList of DataFrame aliases to be used in sql parameter as duckdb table names.\nNone\n\n\n\n\n\nReturns\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\n\nSelf\ni.e. pandas DataFrame enriched by labels + formats + description\n\n\n\nExamples:\n\nUsage of obs for selection of observations:\n\nPass tuple with from-to values for example:obs=(0,4)\nor list of from-to tuples, for example:obs=[(1,5),(12,-1),...]\nUse (n,None) for reading from n-th row to the last row.\n\n\n\nimport pandas as pd\nfrom pyLikeSAS.PdDataSet import PdDataSet\nds = PdDataSet(pd.read_csv(\"../data/class.csv\"))\nmyDset=ds.ds_options(\n    obs=(0,4),\n    )\nmyDset\n\n\n\n\n\n\n\n\nName\nSex\nAge\nHeight\nWeight\n\n\n\n\nobs\nNaN\nNaN\nNaN\nNaN\nNaN\n\n\n0\nAlfred\nM\n14\n69.000000\n112.500000\n\n\n1\nAlice\nF\n13\n56.500000\n84.000000\n\n\n2\nBarbara\nF\n13\n65.300000\n98.000000\n\n\n3\nCarol\nF\n14\n62.800000\n102.500000",
     "crumbs": [
-      "Reference",
+      "Api Reference",
       "PdDataSet"
     ]
   }
